@@ -1,0 +1,412 @@
+{
+  "project": "Shadow Route",
+  "audioDirection": "Tactical Chamber-Noir / Acoustic Syndicate Heist",
+  "version": "1.0.0",
+  "masteringStandards": {
+    "sampleRateHz": 44100,
+    "channels": 2,
+    "codec": "MP3 (256 kbps CBR)",
+    "bgmTargetLoudnessLufs": -16.0,
+    "seMaxTruePeakDbfs": -1.5,
+    "midrangeConversationPocketHz": "1000-3000 (-1.2 dB wide bell on BGM)"
+  },
+  "busDefaults": {
+    "masterGain": 1.0,
+    "bgmBusGain": 0.7,
+    "seBusGain": 0.9,
+    "duckingAttackMs": 60,
+    "duckingReleaseMs": 900
+  },
+  "syncGroups": {
+    "syndicate_104bpm_gm": {
+      "bpm": 104,
+      "key": "G minor",
+      "barDurationSec": 2.3077,
+      "tracks": [
+        "audio/bgm/bgm_02_early_mid_syndicate.mp3",
+        "audio/bgm/bgm_03_ambush_phase.mp3"
+      ],
+      "strategy": "parallel_dual_deck_or_bar_modulo_offset"
+    }
+  },
+  "bgm": [
+    {
+      "id": "bgm_lobby_tutorial",
+      "path": "audio/bgm/bgm_01_lobby_tutorial.mp3",
+      "category": "bgm",
+      "role": "ロビー待機〜65秒ルール＆サンプルプレイ解説",
+      "bpm": 96,
+      "timeSignature": "4/4",
+      "key": "C minor",
+      "loop": true,
+      "crossfadeInMs": 1200,
+      "crossfadeOutMs": 1200,
+      "syncGroup": null,
+      "recommendedGain": 0.65,
+      "recommendedDb": -3.7,
+      "notes": "会話の邪魔にならないウォームなラウンジBGM。解説ナレーションや会話時は0.55〜0.65を推奨。",
+      "measured": {
+        "durationSec": 49.92,
+        "integratedLufs": -16.0,
+        "truePeakDbfs": -2.3,
+        "fileSizeBytes": 1598320
+      }
+    },
+    {
+      "id": "bgm_early_mid_syndicate",
+      "path": "audio/bgm/bgm_02_early_mid_syndicate.mp3",
+      "category": "bgm",
+      "role": "メインゲーム手番・路線開拓・出荷フェーズ（通常時）",
+      "bpm": 104,
+      "timeSignature": "4/4",
+      "key": "G minor",
+      "loop": true,
+      "crossfadeInMs": 1150,
+      "crossfadeOutMs": 1150,
+      "syncGroup": "syndicate_104bpm_gm",
+      "recommendedGain": 0.7,
+      "recommendedDb": -3.1,
+      "notes": "bgm_03と同一テンポ・同一キー（104 BPM / G minor）。再生位置（経過秒 mod 小節長2.3077秒）または同一タイムライン並走でシームレスにクロスフェード可能。",
+      "measured": {
+        "durationSec": 83.25,
+        "integratedLufs": -15.9,
+        "truePeakDbfs": -1.6,
+        "fileSizeBytes": 2664951
+      }
+    },
+    {
+      "id": "bgm_ambush_phase",
+      "path": "audio/bgm/bgm_03_ambush_phase.mp3",
+      "category": "bgm",
+      "role": "潜伏フェーズ（全員同時スマホ極秘検問セットの15〜20秒）",
+      "bpm": 104,
+      "timeSignature": "4/4",
+      "key": "G minor",
+      "loop": true,
+      "crossfadeInMs": 850,
+      "crossfadeOutMs": 1150,
+      "syncGroup": "syndicate_104bpm_gm",
+      "recommendedGain": 0.72,
+      "recommendedDb": -2.9,
+      "notes": "bgm_02と同期クロスフェード推奨（2拍＝約1.15秒のEqual-Powerクロスフェード）。帯域が疎なミニマル編成のためやや高めの0.72で緊張感を維持。",
+      "measured": {
+        "durationSec": 46.18,
+        "integratedLufs": -15.9,
+        "truePeakDbfs": -1.4,
+        "fileSizeBytes": 1478783
+      }
+    },
+    {
+      "id": "bgm_final_showdown",
+      "path": "audio/bgm/bgm_04_final_showdown.mp3",
+      "category": "bgm",
+      "role": "終了トリガー発動後〜最終決戦ラウンド",
+      "bpm": 118,
+      "timeSignature": "4/4",
+      "key": "D minor",
+      "loop": true,
+      "crossfadeInMs": 1000,
+      "crossfadeOutMs": 1500,
+      "syncGroup": null,
+      "recommendedGain": 0.75,
+      "recommendedDb": -2.5,
+      "notes": "se_13_final_round_alarmの再生開始から約2.2秒後（鐘の減衰中）にフェードイン開始すると劇的に接続可能。",
+      "measured": {
+        "durationSec": 73.25,
+        "integratedLufs": -16.0,
+        "truePeakDbfs": -1.7,
+        "fileSizeBytes": 2344795
+      }
+    },
+    {
+      "id": "bgm_settlement_epilogue",
+      "path": "audio/bgm/bgm_05_settlement_epilogue.mp3",
+      "category": "bgm",
+      "role": "最終精算（極秘計画オープン）〜勝者リザルト画面",
+      "bpm": 92,
+      "timeSignature": "3/4",
+      "key": "G Major / G Dorian",
+      "loop": true,
+      "crossfadeInMs": 1500,
+      "crossfadeOutMs": 1500,
+      "syncGroup": null,
+      "recommendedGain": 0.68,
+      "recommendedDb": -3.3,
+      "notes": "3拍子ジャズワルツ。se_14_victory_fanfare再生時は一時的にBGMを-8dB（gain 0.27）へダッキングし、ファンファーレ終了後に復帰させると明瞭。",
+      "measured": {
+        "durationSec": 62.48,
+        "integratedLufs": -15.9,
+        "truePeakDbfs": -2.3,
+        "fileSizeBytes": 2000396
+      }
+    }
+  ],
+  "se": [
+    {
+      "id": "se_player_join",
+      "path": "audio/se/se_01_player_join.mp3",
+      "category": "se_ui",
+      "role": "プレイヤー参加・準備完了",
+      "targetDurationSec": 1.5,
+      "loop": false,
+      "maxPolyphony": 4,
+      "duckBgmDb": 0.0,
+      "recommendedGain": 0.82,
+      "recommendedDb": -1.7,
+      "notes": "木製駒＋ヴィブラフォン2音。4人が連続準備完了しても飽和しないよう軽やかなバランス。",
+      "measured": {
+        "durationSec": 1.54,
+        "integratedLufs": -10.9,
+        "truePeakDbfs": -1.9,
+        "fileSizeBytes": 50199
+      }
+    },
+    {
+      "id": "se_phase_transition",
+      "path": "audio/se/se_02_phase_transition.mp3",
+      "category": "se_phase",
+      "role": "ラウンド開始・親番移動",
+      "targetDurationSec": 2.0,
+      "loop": false,
+      "maxPolyphony": 1,
+      "duckBgmDb": -2.0,
+      "recommendedGain": 0.85,
+      "recommendedDb": -1.4,
+      "notes": "真鍮デスクベル＋ベースグリッサンド。手番切り替わりをリビング全体に明瞭に通知。",
+      "measured": {
+        "durationSec": 2.04,
+        "integratedLufs": -13.8,
+        "truePeakDbfs": -1.9,
+        "fileSizeBytes": 66081
+      }
+    },
+    {
+      "id": "se_ambush_lock",
+      "path": "audio/se/se_03_ambush_lock.mp3",
+      "category": "se_phase",
+      "role": "全員の極秘検問（罠）セット完了",
+      "targetDurationSec": 1.8,
+      "loop": false,
+      "maxPolyphony": 1,
+      "duckBgmDb": -2.5,
+      "recommendedGain": 0.88,
+      "recommendedDb": -1.1,
+      "notes": "封蝋スタンプの低音打撃とチェロ・シンバル余韻。bgm_03からbgm_02への復帰トリガーと同時再生を推奨。",
+      "measured": {
+        "durationSec": 1.83,
+        "integratedLufs": -11.2,
+        "truePeakDbfs": -1.9,
+        "fileSizeBytes": 59394
+      }
+    },
+    {
+      "id": "se_build_plain",
+      "path": "audio/se/se_04_build_plain.mp3",
+      "category": "se_action",
+      "role": "平地路線（2G）敷設＆未強化関所設置",
+      "targetDurationSec": 1.5,
+      "loop": false,
+      "maxPolyphony": 2,
+      "duckBgmDb": 0.0,
+      "recommendedGain": 0.85,
+      "recommendedDb": -1.4,
+      "notes": "高頻度の通常敷設アクション。木製レール嵌合音とアコースティックギターのハーモニクス。",
+      "measured": {
+        "durationSec": 1.54,
+        "integratedLufs": -21.4,
+        "truePeakDbfs": -1.8,
+        "fileSizeBytes": 50199
+      }
+    },
+    {
+      "id": "se_build_difficult",
+      "path": "audio/se/se_05_build_difficult.mp3",
+      "category": "se_action",
+      "role": "難所・海峡路線（4G）敷設",
+      "targetDurationSec": 2.0,
+      "loop": false,
+      "maxPolyphony": 2,
+      "duckBgmDb": -2.0,
+      "recommendedGain": 0.9,
+      "recommendedDb": -0.9,
+      "notes": "平地敷設（se_04）より一段重厚に響く鉄橋ロック・水飛沫・低音ブラス＆ティンパニ。",
+      "measured": {
+        "durationSec": 2.04,
+        "integratedLufs": -15.4,
+        "truePeakDbfs": -1.8,
+        "fileSizeBytes": 66081
+      }
+    },
+    {
+      "id": "se_fortify_shield",
+      "path": "audio/se/se_06_fortify_shield.mp3",
+      "category": "se_action",
+      "role": "関所の要塞化（シールド＆ロック装着）",
+      "targetDurationSec": 1.8,
+      "loop": false,
+      "maxPolyphony": 2,
+      "duckBgmDb": -2.0,
+      "recommendedGain": 0.88,
+      "recommendedDb": -1.1,
+      "notes": "重厚な鉄シールドと南京錠ラッチ＋低音ピアノ＆ブラス和音。",
+      "measured": {
+        "durationSec": 1.83,
+        "integratedLufs": -13.5,
+        "truePeakDbfs": -1.9,
+        "fileSizeBytes": 59394
+      }
+    },
+    {
+      "id": "se_hostile_buyout",
+      "path": "audio/se/se_07_hostile_buyout.mp3",
+      "category": "se_dramatic",
+      "role": "敵対的買収（旧関所破砕 ➔ 補償金支払い ➔ 新要塞確立）",
+      "targetDurationSec": 2.5,
+      "loop": false,
+      "maxPolyphony": 1,
+      "duckBgmDb": -4.5,
+      "recommendedGain": 0.94,
+      "recommendedDb": -0.5,
+      "notes": "木槌破砕→金貨支払い→マイナーブラス要塞和音の3段階スティンガー。再生中はBGMを軽くダッキング推奨。",
+      "measured": {
+        "durationSec": 2.53,
+        "integratedLufs": -12.9,
+        "truePeakDbfs": -1.9,
+        "fileSizeBytes": 81964
+      }
+    },
+    {
+      "id": "se_backroom_recon",
+      "path": "audio/se/se_08_backroom_recon.mp3",
+      "category": "se_action",
+      "role": "裏取引・偵察（+5G獲得＆極秘スキャン）",
+      "targetDurationSec": 2.0,
+      "loop": false,
+      "maxPolyphony": 2,
+      "duckBgmDb": -1.5,
+      "recommendedGain": 0.88,
+      "recommendedDb": -1.1,
+      "notes": "紙幣シャッフル→硬貨→ソナー風グラスハーモニクス。",
+      "measured": {
+        "durationSec": 2.04,
+        "integratedLufs": -17.5,
+        "truePeakDbfs": -1.8,
+        "fileSizeBytes": 66081
+      }
+    },
+    {
+      "id": "se_shipment_move",
+      "path": "audio/se/se_09_shipment_move.mp3",
+      "category": "se_transport",
+      "role": "出荷輸送アイコンが1区間移動する音",
+      "targetDurationSec": 1.2,
+      "loop": false,
+      "maxPolyphony": 3,
+      "duckBgmDb": 0.0,
+      "recommendedGain": 0.78,
+      "recommendedDb": -2.2,
+      "notes": "複数区間を連続移動する際に繰り返し鳴るため、耳疲れしないよう0.78（約-2.2dB）に抑えた設定を推奨。",
+      "measured": {
+        "durationSec": 1.23,
+        "integratedLufs": -21.3,
+        "truePeakDbfs": -1.9,
+        "fileSizeBytes": 40168
+      }
+    },
+    {
+      "id": "se_crate_pickup",
+      "path": "audio/se/se_10_crate_pickup.mp3",
+      "category": "se_reward",
+      "role": "外周都市の先着木箱ボーナス（+4G）獲得",
+      "targetDurationSec": 1.5,
+      "loop": false,
+      "maxPolyphony": 2,
+      "duckBgmDb": -2.0,
+      "recommendedGain": 0.88,
+      "recommendedDb": -1.1,
+      "notes": "木箱開放＋金貨＋上昇マリンバ＆ヴィブラフォンアルペジオ。",
+      "measured": {
+        "durationSec": 1.54,
+        "integratedLufs": -13.4,
+        "truePeakDbfs": -1.9,
+        "fileSizeBytes": 50199
+      }
+    },
+    {
+      "id": "se_toll_pay",
+      "path": "audio/se/se_11_toll_pay.mp3",
+      "category": "se_transaction",
+      "role": "他人の関所を通過した際の通行料支払い",
+      "targetDurationSec": 1.2,
+      "loop": false,
+      "maxPolyphony": 3,
+      "duckBgmDb": 0.0,
+      "recommendedGain": 0.86,
+      "recommendedDb": -1.3,
+      "notes": "真鍮天秤皿の金属音＋重い金貨落下＋皮肉なアップライトベースのピチカート。",
+      "measured": {
+        "durationSec": 1.23,
+        "integratedLufs": -23.8,
+        "truePeakDbfs": -1.9,
+        "fileSizeBytes": 40168
+      }
+    },
+    {
+      "id": "se_ambush_trigger",
+      "path": "audio/se/se_12_ambush_trigger.mp3",
+      "category": "se_dramatic",
+      "role": "極秘検問（アンブッシュ）発動・資金横取り",
+      "targetDurationSec": 3.0,
+      "loop": false,
+      "maxPolyphony": 1,
+      "duckBgmDb": -6.0,
+      "recommendedGain": 0.98,
+      "recommendedDb": -0.2,
+      "notes": "鋭いブラススタブ＆警笛＋スポットライトスイッチ＋金貨奪取。ゲーム中最大のサプライズ演出のためBGMを-6dBダッキング推奨。",
+      "measured": {
+        "durationSec": 3.03,
+        "integratedLufs": -14.0,
+        "truePeakDbfs": -1.9,
+        "fileSizeBytes": 97846
+      }
+    },
+    {
+      "id": "se_final_round_alarm",
+      "path": "audio/se/se_13_final_round_alarm.mp3",
+      "category": "se_dramatic",
+      "role": "終了トリガー達成・最終決戦ラウンド突入警報",
+      "targetDurationSec": 3.5,
+      "loop": false,
+      "maxPolyphony": 1,
+      "duckBgmDb": -9.0,
+      "recommendedGain": 1.0,
+      "recommendedDb": 0.0,
+      "notes": "港湾霧笛＋3連の真鍮鐘＋低弦クレッシェンド。bgm_02をフェードアウトさせつつ再生し、2.2秒付近からbgm_04を立ち上げるとシネマティックに接続。",
+      "measured": {
+        "durationSec": 3.53,
+        "integratedLufs": -14.9,
+        "truePeakDbfs": -1.9,
+        "fileSizeBytes": 113729
+      }
+    },
+    {
+      "id": "se_victory_fanfare",
+      "path": "audio/se/se_14_victory_fanfare.mp3",
+      "category": "se_fanfare",
+      "role": "最終資産カウントアップ完了＆勝者決定ファンファーレ",
+      "targetDurationSec": 4.5,
+      "loop": false,
+      "maxPolyphony": 1,
+      "duckBgmDb": -8.0,
+      "recommendedGain": 1.0,
+      "recommendedDb": 0.0,
+      "notes": "スネアロールからビッグバンド・ミュートブラス＆金貨のフィナーレ和音。bgm_05を一時ダッキング（-8dB、復帰1.2秒）して再生推奨。",
+      "measured": {
+        "durationSec": 4.55,
+        "integratedLufs": -13.7,
+        "truePeakDbfs": -1.8,
+        "fileSizeBytes": 146329
+      }
+    }
+  ]
+}
